@@ -5,6 +5,8 @@ name: build
 on:
   push:
     tags: ["v*"]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -48,7 +50,8 @@ jobs:
           name: eltraqueo-${{ matrix.name }}
           path: eltraqueo-${{ matrix.name }}.zip
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
           files: eltraqueo-${{ matrix.name }}.zip
