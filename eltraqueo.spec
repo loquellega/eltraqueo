@@ -27,6 +27,6 @@ if is_mac:
                  info_plist={
                      "NSCameraUsageDescription": "eltraqueo usa la cámara para seguir cuerpos en escena.",
                      "NSLocalNetworkUsageDescription": "eltraqueo envía datos OSC a la red local.",
-                     "CFBundleShortVersionString": "0.1.0",
+                     "CFBundleShortVersionString": "1.1.0",
                      "LSMinimumSystemVersion": "12.0",
                  })

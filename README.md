@@ -2,7 +2,34 @@
 
 ![eltraqueo](docs/capturas/01-principal.png)
 
-*Versión 0.1.0*
+*Versión 1.1*
+
+## Descargar / Download
+
+| Sistema | Archivo |
+|---|---|
+| **Mac** (Apple Silicon: M1, M2, M3, M4) | [eltraqueo-mac-arm64.zip](https://github.com/loquellega/eltraqueo/releases/download/v1.1/eltraqueo-mac-arm64.zip) |
+| **Windows** 10 / 11 (64 bits) | [eltraqueo-windows-x64.zip](https://github.com/loquellega/eltraqueo/releases/download/v1.1/eltraqueo-windows-x64.zip) |
+
+Todas las versiones: [Releases](https://github.com/loquellega/eltraqueo/releases)
+
+**Mac**
+1. Descomprime el zip y arrastra **eltraqueo.app** a Aplicaciones.
+2. La primera vez, macOS la bloquea porque la app no está firmada. Ve a Ajustes del Sistema → Privacidad y seguridad, baja hasta el aviso de eltraqueo y pulsa **Abrir de todos modos**. Después acepta el permiso de cámara.
+3. Si macOS dice que la app está "dañada", corre esto en la Terminal y vuelve a abrirla:
+   `xattr -dr com.apple.quarantine /Applications/eltraqueo.app`
+
+**Windows**
+1. Descomprime el zip completo en una carpeta (no la abras desde dentro del zip).
+2. Abre **eltraqueo.exe**. Si aparece SmartScreen, pulsa *Más información* → *Ejecutar de todas formas*.
+3. Si el firewall pregunta, permite el acceso a la red privada; es lo que deja salir el OSC.
+
+**Al abrir:** la interfaz aparece en el navegador (`http://127.0.0.1:8765`) y el OSC sale por el puerto **9100** a `127.0.0.1`. Para mandarlo a otra computadora, cambia el destino en *salida osc*. Se cierra con el botón **salir**.
+
+**Prueba rápida en Isadora:** OSC Listener en el puerto 9100 → *Stream Setup* → *Auto-Detect Input* → camina frente a la cámara y aparece `/tracking/101/norm`.
+
+---
+
 
 Tracking escénico por cámara con salida OSC, para Isadora, TouchDesigner, PIXERA, Millumin o cualquier software que escuche OSC. App de escritorio para Mac y Windows: se abre, eliges las cámaras y qué detectar (manchas, cuerpos, LED IR), y empieza a mandar datos.
 
@@ -94,15 +121,15 @@ python -m pytest tests
 
 ## Compilar
 
-Cada sistema se compila en sí mismo: `pyinstaller eltraqueo.spec --noconfirm`. El flujo de GitHub Actions (`.github/workflows/build.yml`) compila los dos al empujar una etiqueta `v*` y los publica en Releases.
+Cada sistema se compila en sí mismo: `pyinstaller eltraqueo.spec --noconfirm`. Lo normal es dejárselo a GitHub Actions (`.github/workflows/build.yml`): al publicar un release, compila Mac y Windows y pega los zip al release en unos minutos.
 
 **Mac:** la app no está firmada. La primera vez ábrela con clic derecho → Abrir y acepta el permiso de cámara.
 
 ## Hoja de ruta
 
-- **v0.1** — una o varias cámaras, manchas, cuerpos, LED IR (detección), homografía de piso, OSC, interfaz local.
-- **v0.2** — triangulación 3D con ChArUco (`localizers/triangulate.py`), salida MIDI de respaldo en 14 bits.
-- **v0.3** — identidad por LED IR con parpadeo; pruebas del LiDAR LD19 en sala.
+- **v1.1** — una o varias cámaras, manchas, cuerpos, LED IR (detección), homografía de piso, OSC, interfaz local.
+- **siguiente** — triangulación 3D con ChArUco (`localizers/triangulate.py`), salida MIDI de respaldo en 14 bits.
+- **luego** — identidad por LED IR con parpadeo; pruebas del LiDAR LD19 en sala.
 - **después** — fusión con UWB (los IDs 1–99 ya están reservados).
 
 ## Capturas / Screenshots
@@ -127,7 +154,9 @@ Cada sistema se compila en sí mismo: `pyinstaller eltraqueo.spec --noconfirm`. 
 
 Calibrate the floor by clicking 4 marked points and typing their positions in metres. Several cameras calibrated to the same floor are merged into one target per person. The OSC spec is in the table above: `/tracking/{id}/position`, `norm`, `velocity`, `valid`, `quality`, `source`, `enter`, `exit`, plus optional `bbox`, `area` and `joints`. Default port is 9100 and the rate is fixed at 30 Hz.
 
-Run from source with `pip install -r requirements.txt` and `python run_eltraqueo.py`. Builds for both systems come from GitHub Actions when a `v*` tag is pushed. The Mac app is unsigned: right-click → Open the first time.
+**Download:** [Mac (Apple Silicon)](https://github.com/loquellega/eltraqueo/releases/download/v1.1/eltraqueo-mac-arm64.zip) · [Windows x64](https://github.com/loquellega/eltraqueo/releases/download/v1.1/eltraqueo-windows-x64.zip). The Mac app is unsigned: the first time, go to System Settings → Privacy & Security → *Open Anyway*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/eltraqueo.app`. On Windows, unzip everything first, then in SmartScreen choose *More info* → *Run anyway*. The interface opens in your browser at `http://127.0.0.1:8765`, and OSC goes out on port 9100.
+
+Run from source with `pip install -r requirements.txt` and `python run_eltraqueo.py`. Publishing a GitHub release builds both systems and attaches the zips.
 
 ## Créditos / Credits
 
