@@ -45,7 +45,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: Compress-Archive -Path dist/eltraqueo/* -DestinationPath eltraqueo-${{ matrix.name }}.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: eltraqueo-${{ matrix.name }}
           path: eltraqueo-${{ matrix.name }}.zip
