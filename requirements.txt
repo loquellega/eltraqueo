@@ -1,4 +1,4 @@
-numpy>=1.26
+numpy>=2.5.5
 opencv-contrib-python>=4.9  # rtmlib la pide; no instalar también opencv-python
 python-osc>=1.8
 cv2-enumerate-cameras>=1.1
