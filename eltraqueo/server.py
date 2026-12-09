@@ -21,6 +21,21 @@ def ui_dir() -> Path:
     return p if p.exists() else Path(__file__).resolve().parent / "ui"
 
 
+def _host_local(h: str | None, red: bool = True) -> bool:
+    import ipaddress
+    h = (h or "").strip("[]").lower()
+    if h == "localhost" or h.endswith(".localhost"):
+        return True
+    if red and h.endswith(".local"):
+        return True
+    try:
+        ip = ipaddress.ip_address(h)
+    except ValueError:
+        return False
+    tailscale = ip.version == 4 and ip in ipaddress.ip_network("100.64.0.0/10")
+    return ip.is_loopback or (red and (ip.is_private or ip.is_link_local or tailscale))
+
+
 def make_handler(engine, cfg_path, persist=True):
     class H(BaseHTTPRequestHandler):
         server_version = f"eltraqueo/{__version__}"
@@ -39,9 +54,33 @@ def make_handler(engine, cfg_path, persist=True):
 
         def _body(self):
             n = int(self.headers.get("Content-Length") or 0)
+            if n > 1_000_000:
+                raise ValueError("cuerpo demasiado grande")
             return json.loads(self.rfile.read(n) or b"{}")
 
+        # ---- seguridad ----
+        # Cualquier página abierta en el navegador puede mandar peticiones a este puerto.
+        # Host: contra "DNS rebinding" (una página ajena disfrazada de localhost).
+        # Origin + JSON: solo la interfaz propia puede cambiar la configuración o detener.
+        def _host_ok(self):
+            h = urlparse("//" + (self.headers.get("Host") or "")).hostname
+            if _host_local(h):
+                return True
+            self.send_error(403)
+            return False
+
+        def _origen_ok(self):
+            o = self.headers.get("Origin")
+            if o:
+                u = urlparse(o)
+                if u.netloc.lower() != (self.headers.get("Host") or "").lower() and not _host_local(u.hostname):
+                    return False
+            tipo = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+            return tipo == "application/json"
+
         def do_GET(self):
+            if not self._host_ok():
+                return
             path = urlparse(self.path).path
             if path in ("/", "/index.html"):
                 data = (ui_dir() / "index.html").read_bytes()
@@ -64,6 +103,10 @@ def make_handler(engine, cfg_path, persist=True):
                 self.send_error(404)
 
         def do_POST(self):
+            if not self._host_ok():
+                return
+            if not self._origen_ok():
+                return self._json({"error": "origen no permitido"}, 403)
             path = urlparse(self.path).path
             try:
                 body = self._body()
