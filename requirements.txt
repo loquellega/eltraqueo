@@ -4,6 +4,6 @@ python-osc>=1.8
 cv2-enumerate-cameras>=1.1
 # cuerpos (pose)
 rtmlib>=0.0.13
-onnxruntime>=1.18
+onnxruntime>=1.32.0
 # LiDAR LD19 (opcional)
 pyserial>=3.5
