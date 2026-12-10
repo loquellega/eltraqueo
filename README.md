@@ -2,14 +2,14 @@
 
 ![eltraqueo](docs/capturas/01-principal.png)
 
-*Versión 1.1*
+*Versión 1.2*
 
 ## Descargar / Download
 
 | Sistema | Archivo |
 |---|---|
-| **Mac** (Apple Silicon: M1, M2, M3, M4) | [eltraqueo-mac-arm64.zip](https://github.com/loquellega/eltraqueo/releases/download/v1.1/eltraqueo-mac-arm64.zip) |
-| **Windows** 10 / 11 (64 bits) | [eltraqueo-windows-x64.zip](https://github.com/loquellega/eltraqueo/releases/download/v1.1/eltraqueo-windows-x64.zip) |
+| **Mac** (Apple Silicon: M1, M2, M3, M4) | [eltraqueo-mac-arm64.zip](https://github.com/loquellega/eltraqueo/releases/download/v1.2/eltraqueo-mac-arm64.zip) |
+| **Windows** 10 / 11 (64 bits) | [eltraqueo-windows-x64.zip](https://github.com/loquellega/eltraqueo/releases/download/v1.2/eltraqueo-windows-x64.zip) |
 
 Todas las versiones: [Releases](https://github.com/loquellega/eltraqueo/releases)
 
@@ -127,6 +127,7 @@ Cada sistema se compila en sí mismo: `pyinstaller eltraqueo.spec --noconfirm`. 
 
 ## Hoja de ruta
 
+- **v1.2** — seguridad: la interfaz local solo acepta órdenes de sí misma (otra página abierta en el navegador ya no puede detener el tracking ni cambiar la configuración); revisión de `Host` contra DNS rebinding.
 - **v1.1** — una o varias cámaras, manchas, cuerpos, LED IR (detección), homografía de piso, OSC, interfaz local.
 - **siguiente** — triangulación 3D con ChArUco (`localizers/triangulate.py`), salida MIDI de respaldo en 14 bits.
 - **luego** — identidad por LED IR con parpadeo; pruebas del LiDAR LD19 en sala.
@@ -154,7 +155,7 @@ Cada sistema se compila en sí mismo: `pyinstaller eltraqueo.spec --noconfirm`. 
 
 Calibrate the floor by clicking 4 marked points and typing their positions in metres. Several cameras calibrated to the same floor are merged into one target per person. The OSC spec is in the table above: `/tracking/{id}/position`, `norm`, `velocity`, `valid`, `quality`, `source`, `enter`, `exit`, plus optional `bbox`, `area` and `joints`. Default port is 9100 and the rate is fixed at 30 Hz.
 
-**Download:** [Mac (Apple Silicon)](https://github.com/loquellega/eltraqueo/releases/download/v1.1/eltraqueo-mac-arm64.zip) · [Windows x64](https://github.com/loquellega/eltraqueo/releases/download/v1.1/eltraqueo-windows-x64.zip). The Mac app is unsigned: the first time, go to System Settings → Privacy & Security → *Open Anyway*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/eltraqueo.app`. On Windows, unzip everything first, then in SmartScreen choose *More info* → *Run anyway*. The interface opens in your browser at `http://127.0.0.1:8765`, and OSC goes out on port 9100.
+**Download:** [Mac (Apple Silicon)](https://github.com/loquellega/eltraqueo/releases/download/v1.2/eltraqueo-mac-arm64.zip) · [Windows x64](https://github.com/loquellega/eltraqueo/releases/download/v1.2/eltraqueo-windows-x64.zip). The Mac app is unsigned: the first time, go to System Settings → Privacy & Security → *Open Anyway*. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/eltraqueo.app`. On Windows, unzip everything first, then in SmartScreen choose *More info* → *Run anyway*. The interface opens in your browser at `http://127.0.0.1:8765`, and OSC goes out on port 9100.
 
 Run from source with `pip install -r requirements.txt` and `python run_eltraqueo.py`. Publishing a GitHub release builds both systems and attaches the zips.
 
